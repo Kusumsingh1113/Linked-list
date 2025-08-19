@@ -1,0 +1,170 @@
+#include<stdio.h>
+#include<stdlib.h>
+typedef struct list
+{
+    int data;
+    struct list * next;
+}hi;
+hi *makenode()
+{
+    hi *p=(hi *)malloc(sizeof(hi));
+    p->next=0;
+    printf("Enter data :) : ");
+    scanf("%d",&(p->data));
+    return p;
+}
+hi *addfirst(hi* head)
+{
+    hi *p;
+    p=makenode();
+    if(head==0)
+    {
+        head=p;
+        return head;
+    }
+    else
+    {
+        p->next=head;
+        head=p;
+    }
+    return head;
+}
+hi* addlast(hi* head)
+{
+    hi *p,*t;
+    p=makenode();
+    t=head;
+    if(head==0)
+    {
+        head=p;
+    }
+    
+    else
+    {
+        while(t->next!=0)
+        {
+            t=t->next;
+        }
+        t->next=p;
+    }
+    return head;
+}
+hi* delfirst(hi* head)
+{
+    hi *p;
+    if(head==0)
+    {
+        printf("sorry you are empty:(");
+        return head;
+    }
+    printf("Deleting: %d",head->data);
+    p=head;
+    head=head->next;
+    free(p);
+    return head;
+}
+hi* dellast(hi*head)
+{
+    hi *p,*t;
+    t=head;
+    if(head==0)
+    {
+        printf("There is nothing.....");
+        return head;
+    }
+    else
+    {
+        while(t->next->next!=0)
+        {
+            t=t->next;
+        }
+        p=t->next;
+        t->next=0;
+        printf("deleting.....");
+        free(p);
+        return head;
+    }
+}
+hi* addpos(hi* head)
+{
+    hi *p,*t;
+    int i,n=0,pos;
+    t=head;
+    while(t!=0)
+    {
+        t=t->next;
+        n++;
+    }
+    printf("\nwe have %d nodes, enter position:",n);
+    scanf("%d",&pos);
+    if(pos<1 || pos>n+1)
+    {
+        printf("\nsorry");
+        return head;
+    }
+    if(pos==1)
+    {
+        head=addfirst(head);
+        return head;
+    }
+    if(pos==n+1)
+    {
+        head= addlast(head);
+        return head;
+    }
+    t=head;
+    for(i=2;i<=pos && t!=0 ;i++)
+    {
+        t=t->next;
+    }
+    p=makenode();
+    p->next=t->next;
+    return head;
+}
+void display(hi *head)
+{
+    if(head==0)
+    {
+        printf("Sorry your list is empty..........");
+    }
+    while(head!=0)
+    {
+        printf("Data= %d\n",head->data);
+        head=head->next;
+    }
+}
+void main()
+{
+    hi *head=0;
+    int ch;
+    while(1)
+    {
+        printf("\n1..........display");
+        printf("\n2..........addlast");
+        printf("\n3..........addfirst");
+        printf("\n4..........delfirst");
+        printf("\n5..........dellast");
+        printf("\n6..........addpos");
+        printf("\nSelect your choice:).....");
+        scanf("%d",&ch);
+        switch (ch)
+        {
+        case 1:display(head);
+            break;
+        case 2:head=addlast(head);
+            break;
+        case 3:head=addfirst(head);
+            break;
+        case 4:head=delfirst(head);
+            break;
+        case 5:head=dellast(head);
+            break;
+        case 6:head=addpos(head);
+            break;
+        default:
+            printf("invalid choice");
+            break;
+        }
+    }
+    
+}
